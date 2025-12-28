@@ -1,0 +1,31 @@
+<div class="flex items-start justify-between gap-4">
+  <div>
+    <div class="text-sm text-slate-500"><%= link_to "← Назад", admin_support_requests_path, class: "hover:underline" %></div>
+    <h1 class="text-3xl font-black mt-1"><%= @support_request.name %></h1>
+    <div class="text-sm text-slate-600 mt-1"><%= @support_request.contact %></div>
+  </div>
+
+  <div class="rounded-2xl border bg-white p-4">
+    <div class="text-xs text-slate-500">Статус</div>
+    <%= form_with model: @support_request, url: admin_support_request_path(@support_request), method: :patch, local: true, class: "mt-2 flex gap-2" do |f| %>
+      <%= f.select :status, SupportRequest.statuses.keys, {}, class: "rounded-xl border px-3 py-2 text-sm" %>
+      <%= f.submit "Зберегти", class: "rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-semibold hover:opacity-90" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="lg:col-span-2 rounded-3xl border bg-white shadow-sm p-6">
+    <div class="text-lg font-black">Повідомлення</div>
+    <div class="text-sm text-slate-700 mt-3 whitespace-pre-wrap"><%= @support_request.message %></div>
+  </div>
+
+  <div class="rounded-3xl border bg-white shadow-sm p-6">
+    <div class="text-lg font-black">Деталі</div>
+    <div class="mt-3 space-y-2 text-sm text-slate-700">
+      <div><span class="text-slate-500">Kind:</span> <%= @support_request.kind %></div>
+      <div><span class="text-slate-500">Створено:</span> <%= l(@support_request.created_at, format: :short) rescue @support_request.created_at %></div>
+      <div><span class="text-slate-500">Оновлено:</span> <%= l(@support_request.updated_at, format: :short) rescue @support_request.updated_at %></div>
+    </div>
+  </div>
+</div>

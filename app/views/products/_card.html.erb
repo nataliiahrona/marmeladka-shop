@@ -1,0 +1,57 @@
+<div class="rounded-2xl bg-white border shadow-sm overflow-hidden">
+  <% img = normalize_image_url(product.image_url) %>
+
+  <% if img.present? %>
+    <div class="aspect-[4/3] bg-slate-100">
+      <%= image_tag img,
+                    class: "h-full w-full object-cover",
+                    loading: "lazy",
+                    referrerpolicy: "no-referrer",
+                    alt: product.name %>
+    </div>
+  <% else %>
+    <%= image_placeholder(height: "h-44") %>
+  <% end %>
+
+  <div class="p-5">
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs text-slate-500"><%= product.category&.name %></div>
+        <div class="mt-1 text-lg font-semibold truncate">
+          <%= link_to product.name, product_path(product), class: "hover:underline" %>
+        </div>
+      </div>
+
+      <% if product.featured? %>
+        <span class="shrink-0 rounded-full bg-amber-50 border border-amber-200 text-amber-800 px-2 py-0.5 text-xs font-semibold">
+          TOP
+        </span>
+      <% end %>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between gap-3">
+      <div class="text-lg font-black"><%= format_uah(product.price_cents) %></div>
+
+      <% if product.in_stock? %>
+        <%= button_to "В кошик", add_cart_path(product_id: product.id), method: :post,
+                      class: "rounded-xl bg-slate-900 text-white px-4 py-2 text-sm font-semibold hover:opacity-90" %>
+      <% else %>
+        <button disabled class="rounded-xl bg-slate-200 text-slate-500 px-4 py-2 text-sm font-semibold cursor-not-allowed">
+          Немає
+        </button>
+      <% end %>
+    </div>
+
+    <div class="mt-3 flex items-center justify-between text-xs">
+      <div class="text-slate-500">
+        Наявність: <span class="font-semibold text-slate-700"><%= product.stock.to_i %></span>
+      </div>
+
+      <% if product.in_stock? %>
+        <span class="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 px-2 py-0.5">В наявності</span>
+      <% else %>
+        <span class="rounded-full bg-rose-50 border border-rose-200 text-rose-800 px-2 py-0.5">Закінчилось</span>
+      <% end %>
+    </div>
+  </div>
+</div>

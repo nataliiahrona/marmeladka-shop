@@ -1,0 +1,44 @@
+<h1 class="text-2xl font-bold">Кошик</h1>
+
+<% if @items.empty? %>
+  <div class="mt-4 rounded-2xl bg-white border p-6 text-gray-600">
+    Кошик порожній. <%= link_to "Перейти в каталог", products_path, class: "font-semibold hover:underline" %>
+  </div>
+<% else %>
+  <div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <section class="lg:col-span-2 space-y-3">
+      <% @items.each do |it| %>
+        <div class="rounded-2xl bg-white border shadow-sm p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-sm text-gray-500"><%= it.product.category.name %></div>
+            <div class="text-lg font-semibold"><%= link_to it.product.name, product_path(it.product), class: "hover:underline" %></div>
+            <div class="mt-1 text-sm text-gray-600">
+              Ціна: <%= (it.product.price_cents / 100.0).round(2) %> ₴
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <%= form_with url: set_qty_cart_path(product_id: it.product.id), method: :patch, local: true, class: "flex items-center gap-2" do %>
+              <%= number_field_tag :qty, it.qty, min: 1, class: "w-20 rounded-xl border px-3 py-2 text-sm" %>
+              <%= submit_tag "Ок", class: "rounded-xl border px-3 py-2 text-sm font-semibold hover:bg-gray-50" %>
+            <% end %>
+
+            <%= button_to "✕", remove_cart_path(product_id: it.product.id), method: :delete,
+                          class: "rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-sm font-semibold text-rose-800" %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <aside class="rounded-2xl bg-white border shadow-sm p-5 h-fit">
+      <div class="text-sm text-gray-600">Разом</div>
+      <div class="mt-1 text-2xl font-bold"><%= (@total_cents / 100.0).round(2) %> ₴</div>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <%= link_to "Оформити замовлення", new_order_path, class: "rounded-xl bg-gray-900 text-white px-5 py-3 text-sm font-semibold text-center" %>
+        <%= button_to "Очистити кошик", clear_cart_path, method: :delete,
+                      class: "rounded-xl border px-5 py-3 text-sm font-semibold" %>
+      </div>
+    </aside>
+  </div>
+<% end %>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Marmeladka Shop</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+<!-- TOP BAR -->
+<div class="bg-slate-900 text-white">
+  <div class="mx-auto max-w-6xl px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="opacity-80">🍬 Marmeladka</span>
+      <span class="opacity-50">•</span>
+      <span class="opacity-80">Доставка по місту</span>
+      <span class="opacity-50">•</span>
+      <span class="opacity-80">Оплата при отриманні</span>
+    </div>
+    <div class="flex items-center gap-3 opacity-90">
+      <span>☎️ +380 (00) 000-00-00</span>
+      <span class="opacity-50">|</span>
+      <span>🕘 10:00–20:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="border-b bg-white/80 backdrop-blur sticky top-0 z-50">
+  <div class="mx-auto max-w-6xl px-4 py-4 flex items-center gap-4">
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <%= link_to root_path, class: "flex items-center gap-2" do %>
+        <span class="text-2xl">🍬</span>
+        <span class="text-lg sm:text-xl font-black tracking-tight">Marmeladka</span>
+      <% end %>
+
+      <span class="hidden sm:inline text-xs text-slate-500 border-l pl-3">
+            Кондитерський інтернет-магазин
+          </span>
+    </div>
+
+    <!-- Search -->
+    <div class="flex-1">
+      <%= form_with url: products_path, method: :get, local: true,
+                    class: "relative max-w-xl mx-auto" do %>
+        <input name="q" value="<%= params[:q].to_s %>" placeholder="Пошук: мармелад, печиво, шоколад…"
+               class="w-full rounded-2xl border bg-white px-4 py-3 pr-24 text-sm outline-none focus:ring-2 focus:ring-slate-900/10" />
+        <button class="absolute right-2 top-1/2 -translate-y-1/2 rounded-xl bg-slate-900 text-white px-4 py-2 text-xs font-semibold hover:opacity-90">
+          Пошук
+        </button>
+      <% end %>
+    </div>
+
+    <!-- Nav / Actions -->
+    <nav class="hidden lg:flex items-center gap-3">
+      <%= link_to "Головна", root_path, class: "text-sm font-semibold hover:underline" %>
+      <%= link_to "Каталог", products_path, class: "text-sm font-semibold hover:underline" %>
+
+      <!-- Categories dropdown (CSS-only) -->
+      <div class="relative group">
+        <button type="button" class="text-sm font-semibold hover:underline inline-flex items-center gap-1">
+          Категорії
+          <span class="text-xs opacity-70">▾</span>
+        </button>
+
+        <div class="absolute left-0 top-full pt-3 hidden group-hover:block">
+          <div class="w-[360px] rounded-3xl border bg-white shadow-lg p-4">
+            <div class="text-xs font-semibold text-slate-500">Швидкий перехід</div>
+
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <% Category.order(:name).limit(8).each do |c| %>
+                <%= link_to products_path(category_id: c.id),
+                            class: "rounded-2xl border bg-slate-50 hover:bg-slate-100 px-3 py-3 text-sm font-semibold" do %>
+                  <div class="truncate"><%= c.name %></div>
+                  <div class="text-xs text-slate-500 mt-1">Відкрити →</div>
+                <% end %>
+              <% end %>
+            </div>
+
+            <div class="mt-4">
+              <%= link_to "Весь каталог →", products_path, class: "text-sm font-semibold hover:underline" %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <%= link_to "Адмін", admin_products_path, class: "text-sm font-semibold hover:underline" %>
+    </nav>
+
+    <!-- Cart button with badge -->
+    <div class="flex items-center gap-2">
+      <%= link_to cart_path,
+                  class: "relative inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white px-4 py-3 text-sm font-semibold hover:opacity-90" do %>
+        🛒 <span class="hidden sm:inline">Кошик</span>
+
+        <% if cart_count > 0 %>
+              <span class="absolute -right-2 -top-2 h-6 min-w-6 px-2 rounded-full bg-rose-500 text-white text-xs font-black inline-flex items-center justify-center">
+                <%= cart_count %>
+              </span>
+        <% end %>
+      <% end %>
+
+      <!-- Mobile menu quick links -->
+      <div class="lg:hidden flex items-center gap-2">
+        <%= link_to products_path, class: "rounded-2xl border bg-white px-3 py-3 text-sm font-semibold hover:bg-slate-50" do %>
+          Каталог
+        <% end %>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FLASH -->
+<main class="mx-auto max-w-6xl px-4 py-8">
+  <% if notice %>
+    <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm">
+      <span class="font-semibold">✅</span> <%= notice %>
+    </div>
+  <% end %>
+
+  <% if alert %>
+    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm">
+      <span class="font-semibold">⚠️</span> <%= alert %>
+    </div>
+  <% end %>
+
+  <%= yield %>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🍬</span>
+          <div class="font-black text-lg">Marmeladka</div>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <a href="#" class="rounded-2xl border bg-slate-50 px-3 py-2 text-xs font-semibold hover:bg-slate-100">Instagram</a>
+          <a href="#" class="rounded-2xl border bg-slate-50 px-3 py-2 text-xs font-semibold hover:bg-slate-100">Telegram</a>
+          <a href="#" class="rounded-2xl border bg-slate-50 px-3 py-2 text-xs font-semibold hover:bg-slate-100">TikTok</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-black">Покупцям</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><%= link_to "Каталог", products_path, class: "hover:underline" %></li>
+          <li><%= link_to "Кошик", cart_path, class: "hover:underline" %></li>
+          <li><%= link_to "Оформлення", new_order_path, class: "hover:underline" %></li>
+          <li><a href="#" class="hover:underline">Умови доставки</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-black">Інформація</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><a href="#" class="hover:underline">Про магазин</a></li>
+          <li><a href="#" class="hover:underline">Оплата</a></li>
+          <li><a href="#" class="hover:underline">FAQ</a></li>
+          <li><a href="#" class="hover:underline">Повернення</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="font-black">Контакти</div>
+        <div class="mt-3 text-sm text-slate-600 space-y-2">
+          <div>☎️ +380 (00) 000-00-00</div>
+          <div>📍 Івано-Франківськ</div>
+          <div>🕘 10:00–20:00</div>
+
+        </div>
+      </div>
+    </div>
+
+          <div>© <%= Time.current.year %> Marmeladka Shop</div>
+      <div>Rails • PostgreSQL • Tailwind</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

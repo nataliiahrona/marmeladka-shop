@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin • Marmeladka</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+<header class="sticky top-0 z-50 border-b bg-white/80 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <%= link_to "← Магазин", root_path, class: "text-sm font-semibold text-slate-600 hover:text-slate-900" %>
+      <div class="h-5 w-px bg-slate-200"></div>
+      <%= link_to "Admin", admin_products_path, class: "text-lg font-black" %>
+    </div>
+
+    <nav class="flex items-center gap-2 text-sm">
+      <%= link_to "Товари", admin_products_path, class: "px-3 py-2 rounded-xl hover:bg-slate-100" %>
+      <%= link_to "Категорії", admin_categories_path, class: "px-3 py-2 rounded-xl hover:bg-slate-100" %>
+      <%= link_to "Підтримка", admin_support_requests_path, class: "px-3 py-2 rounded-xl hover:bg-slate-100" %>
+    </nav>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 py-8">
+  <% if notice %>
+    <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3"><%= notice %></div>
+  <% end %>
+  <% if alert %>
+    <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3"><%= alert %></div>
+  <% end %>
+
+  <%= yield %>
+</main>
+</body>
+</html>

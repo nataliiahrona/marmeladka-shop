@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
+  port: <%= ENV.fetch("DB_PORT", 5433) %>
+  username: <%= ENV.fetch("DB_USER", "marmeladka") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "marmeladka_pass") %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("DB_NAME", "marmeladka_development") %>
+
+test:
+  <<: *default
+  database: marmeladka_test
+
+production:
+  <<: *default
+  database: marmeladka_production
+  # у проді краще DATABASE_URL

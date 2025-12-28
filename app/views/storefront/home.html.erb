@@ -1,0 +1,404 @@
+<!-- HERO + CAROUSEL -->
+<section class="rounded-3xl overflow-hidden border bg-white shadow-sm">
+  <div class="grid grid-cols-1 lg:grid-cols-2">
+    <div class="p-8 lg:p-10">
+      <div class="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-semibold text-rose-700">
+        🍬 Доставка по місту • Оплата при отриманні
+      </div>
+
+      <h1 class="mt-4 text-4xl lg:text-5xl font-black tracking-tight">
+        Кондитерська лавка онлайн
+      </h1>
+
+      <p class="mt-3 text-slate-600 text-base lg:text-lg leading-relaxed">
+        Мармелад, маршмелоу, печиво, шоколад — замовляй швидко, виглядає як справжній магазин ✨
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <%= link_to "Перейти в каталог", products_path,
+                    class: "rounded-2xl bg-slate-900 text-white px-6 py-3 text-sm font-semibold hover:opacity-90 text-center" %>
+        <%= link_to "Відкрити кошик", cart_path,
+                    class: "rounded-2xl bg-white border px-6 py-3 text-sm font-semibold hover:bg-slate-50 text-center" %>
+      </div>
+
+      <div class="mt-8 grid grid-cols-3 gap-3">
+        <div class="rounded-2xl border bg-slate-50 p-4">
+          <div class="text-xl font-black">⚡</div>
+          <div class="mt-2 text-sm font-semibold">Швидко</div>
+          <div class="text-xs text-slate-600 mt-1">Оформлення за 1 хв</div>
+        </div>
+        <div class="rounded-2xl border bg-slate-50 p-4">
+          <div class="text-xl font-black">🎁</div>
+          <div class="mt-2 text-sm font-semibold">Подарунково</div>
+          <div class="text-xs text-slate-600 mt-1">Набори та бестселери</div>
+        </div>
+        <div class="rounded-2xl border bg-slate-50 p-4">
+          <div class="text-xl font-black">✅</div>
+          <div class="mt-2 text-sm font-semibold">Надійно</div>
+          <div class="text-xs text-slate-600 mt-1">Оплата при отриманні</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider -->
+    <div class="relative bg-gradient-to-br from-rose-200 via-rose-100 to-amber-100 p-6 lg:p-10">
+      <div class="absolute inset-0 opacity-40 pointer-events-none"
+           style="background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.8) 0, rgba(255,255,255,0) 55%),
+             radial-gradient(circle at 80% 30%, rgba(255,255,255,.7) 0, rgba(255,255,255,0) 50%);"></div>
+
+      <div class="relative rounded-3xl border bg-white/70 backdrop-blur shadow-sm overflow-hidden"
+           data-carousel data-interval="4500">
+        <div class="relative h-[320px] sm:h-[360px]">
+          <%# Slide 1 %>
+          <div data-slide class="h-full">
+            <div class="h-full grid grid-cols-2 gap-4 p-6">
+              <div class="flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-slate-600">ХІТ ТИЖНЯ</div>
+                  <div class="mt-2 text-2xl font-black">Мармеладні ведмедики</div>
+                  <div class="mt-2 text-slate-600 text-sm">Мікс смаків, ніжна текстура, ідеально до чаю.</div>
+                </div>
+                <%= link_to "Дивитись хіти →", products_path, class: "text-sm font-semibold hover:underline" %>
+              </div>
+              <div class="rounded-2xl bg-white border overflow-hidden">
+                <%= image_tag "https://sweetjelly.com.ua/wp-content/uploads/2021/06/photo_2021-06-16-21.15.26.jpeg",
+                              class: "h-full w-full object-cover",
+                              loading: "eager",
+                              referrerpolicy: "no-referrer",
+                              alt: "Мармелад" %>
+              </div>
+            </div>
+          </div>
+
+          <%# Slide 2 %>
+          <div data-slide class="hidden h-full">
+            <div class="h-full grid grid-cols-2 gap-4 p-6">
+              <div class="flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-slate-600">НОВИНКА</div>
+                  <div class="mt-2 text-2xl font-black">Шоколадне печиво</div>
+                  <div class="mt-2 text-slate-600 text-sm">Хрустке, з крихтою та ароматом какао.</div>
+                </div>
+                <%= link_to "В каталог →", products_path, class: "text-sm font-semibold hover:underline" %>
+              </div>
+              <div class="rounded-2xl bg-white border overflow-hidden">
+                <%= image_tag "https://content2.rozetka.com.ua/goods/images/base_action/384269104.jpg",
+                              class: "h-full w-full object-cover",
+                              loading: "lazy",
+                              referrerpolicy: "no-referrer",
+                              alt: "Печиво" %>
+              </div>
+            </div>
+          </div>
+
+          <%# Slide 3 %>
+          <div data-slide class="hidden h-full">
+            <div class="h-full grid grid-cols-2 gap-4 p-6">
+              <div class="flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-semibold text-slate-600">ПОДАРУНКОВІ НАБОРИ</div>
+                  <div class="mt-2 text-2xl font-black">Sweet Box</div>
+                  <div class="mt-2 text-slate-600 text-sm">Набір для друзів, сім’ї або колег.</div>
+                </div>
+                <%= link_to "Зібрати набір →", products_path, class: "text-sm font-semibold hover:underline" %>
+              </div>
+              <div class="rounded-2xl bg-white border overflow-hidden">
+                <%= image_tag "https://bigmishki.com.ua/wp-content/cache/thumb/72/fb1ef6b35bfd272_1000x1500_notrise.webp",
+                              class: "h-full w-full object-cover",
+                              loading: "lazy",
+                              referrerpolicy: "no-referrer",
+                              alt: "Набір" %>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" data-prev
+                class="absolute left-3 top-1/2 -translate-y-1/2 rounded-2xl bg-white/80 border px-3 py-2 text-sm font-semibold hover:bg-white">
+          ←
+        </button>
+        <button type="button" data-next
+                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-2xl bg-white/80 border px-3 py-2 text-sm font-semibold hover:bg-white">
+          →
+        </button>
+
+        <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2" data-dots></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="mt-10">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black">Категорії</h2>
+      <p class="text-slate-600 text-sm mt-1">Швидко знайди улюблене</p>
+    </div>
+    <%= link_to "Весь каталог →", products_path, class: "text-sm font-semibold hover:underline" %>
+  </div>
+
+  <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+    <% @categories.each do |c| %>
+      <%= link_to products_path(category_id: c.id),
+                  class: "rounded-2xl border bg-white shadow-sm p-4 hover:bg-slate-50 transition" do %>
+        <div class="text-sm text-slate-500">Категорія</div>
+        <div class="mt-1 font-black text-lg"><%= c.name %></div>
+        <div class="mt-3 text-xs text-slate-600">Перейти →</div>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="mt-12">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black">Популярне</h2>
+      <p class="text-slate-600 text-sm mt-1">Те, що найчастіше беруть</p>
+    </div>
+    <%= link_to "Весь каталог →", products_path, class: "text-sm font-semibold hover:underline" %>
+  </div>
+
+  <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% @featured.each do |p| %>
+      <%= render "products/card", product: p %>
+    <% end %>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS (horizontal scroll) -->
+<section class="mt-12">
+  <div class="flex items-end justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-black">Новинки</h2>
+      <p class="text-slate-600 text-sm mt-1">Свіже додане в асортимент</p>
+    </div>
+    <div class="text-xs text-slate-500">Гортай →</div>
+  </div>
+
+  <div class="mt-5 flex gap-4 overflow-x-auto pb-3">
+    <% @newest.each do |p| %>
+      <div class="min-w-[280px] max-w-[280px]">
+        <%= render "products/card", product: p %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- TRUST / BENEFITS -->
+<section class="mt-12">
+  <div class="rounded-3xl border bg-white shadow-sm p-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div>
+        <h2 class="text-2xl font-black">Чому купують у нас</h2>
+        <p class="mt-2 text-slate-600 text-sm">Сервіс, який виглядає “дорого” і працює просто.</p>
+      </div>
+
+      <div class="rounded-2xl border bg-slate-50 p-6">
+        <div class="text-xl">🧁</div>
+        <div class="mt-2 font-bold">Акуратна упаковка</div>
+        <div class="mt-1 text-sm text-slate-600">Зручно для подарунка або для себе.</div>
+      </div>
+
+      <div class="rounded-2xl border bg-slate-50 p-6">
+        <div class="text-xl">🚚</div>
+        <div class="mt-2 font-bold">Швидка доставка</div>
+        <div class="mt-1 text-sm text-slate-600">По місту або самовивіз.</div>
+      </div>
+
+      <div class="rounded-2xl border bg-slate-50 p-6">
+        <div class="text-xl">🔒</div>
+        <div class="mt-2 font-bold">Просто оформити</div>
+        <div class="mt-1 text-sm text-slate-600">Кошик → адреса → готово.</div>
+      </div>
+
+      <div class="rounded-2xl border bg-slate-50 p-6">
+        <div class="text-xl">💬</div>
+        <div class="mt-2 font-bold">Підтримка</div>
+        <div class="mt-1 text-sm text-slate-600">Питання — відповімо швидко.</div>
+      </div>
+
+      <div class="rounded-2xl border bg-slate-50 p-6">
+        <div class="text-xl">⭐</div>
+        <div class="mt-2 font-bold">Відгуки</div>
+        <div class="mt-1 text-sm text-slate-600">Люди повертаються за хітами.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="mt-12">
+  <h2 class="text-2xl font-black">Відгуки</h2>
+  <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <% [
+         ["Анна", "Дуже смачно! Оформлення супер швидке, виглядає як норм магазин."],
+         ["Ігор", "Замовив набір — прийшло акуратно, все як на фото."],
+         ["Марія", "Зручно: каталог, пошук, кошик. Топ 👍"]
+       ].each do |name, text| %>
+      <div class="rounded-2xl border bg-white shadow-sm p-6">
+        <div class="flex items-center justify-between">
+          <div class="font-bold"><%= name %></div>
+          <div class="text-amber-500 text-sm">★★★★★</div>
+        </div>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed"><%= text %></p>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<!-- FEED -->
+<section class="mt-12">
+  <div class="flex items-end justify-between">
+    <div>
+      <h2 class="text-2xl font-black">Sweet feed</h2>
+      <p class="text-slate-600 text-sm mt-1">Як виглядає “вживу”</p>
+    </div>
+    <div class="text-sm text-slate-500">#marmeladka</div>
+  </div>
+
+  <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <% 6.times do |i| %>
+      <div class="rounded-2xl border overflow-hidden bg-white shadow-sm">
+        <%= image_tag "https://picsum.photos/seed/feed#{i+1}/600/600",
+                      class: "h-32 w-full object-cover",
+                      loading: "lazy",
+                      referrerpolicy: "no-referrer",
+                      alt: "feed" %>
+      </div>
+    <% end %>
+  </div>
+
+
+  <section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+    <!-- LEFT: Support -->
+    <div class="rounded-3xl border bg-white shadow-sm p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-lg font-black">Підтримка</div>
+          <div class="text-sm text-slate-600 mt-1">Напиши нам — відповімо швидко 💬</div>
+        </div>
+        <div class="text-xs text-slate-500 text-right">
+          Пн–Нд: 10:00–20:00<br>
+          Instagram • Telegram
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <!-- 1) Питання -->
+        <div class="rounded-2xl border p-4">
+          <div class="text-sm font-black">Задати питання</div>
+          <div class="text-xs text-slate-500 mt-1">Про склад, доставку, наявність, подарункові набори</div>
+
+          <%= form_with model: SupportRequest.new, url: support_requests_path, local: true, class: "mt-3 space-y-2" do |f| %>
+            <%= f.hidden_field :kind, value: "question" %>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <%= f.text_field :name, placeholder: "Імʼя *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+              <%= f.text_field :contact, placeholder: "Телефон або Telegram *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+            </div>
+
+            <%= f.text_area :message, rows: 4, placeholder: "Твоє питання… *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+
+            <button class="w-full rounded-xl bg-slate-900 text-white px-3 py-2 text-sm font-semibold hover:opacity-90">
+              Надіслати питання
+            </button>
+          <% end %>
+        </div>
+
+        <!-- 2) B2B -->
+        <div class="rounded-2xl border p-4">
+          <div class="text-sm font-black">Співпраця / корпоративні набори</div>
+          <div class="text-xs text-slate-500 mt-1">Для офісів, свят, подарунків</div>
+
+          <%= form_with model: SupportRequest.new, url: support_requests_path, local: true, class: "mt-3 space-y-2" do |f| %>
+            <%= f.hidden_field :kind, value: "b2b" %>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <%= f.text_field :name, placeholder: "Компанія або імʼя *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+              <%= f.text_field :contact, placeholder: "Контакт (телефон/email) *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+            </div>
+
+            <%= f.text_area :message, rows: 4, placeholder: "Що потрібно? (кількість, бюджет, дата) *", class: "w-full rounded-xl border px-3 py-2 text-sm" %>
+
+            <button class="w-full rounded-xl bg-emerald-600 text-white px-3 py-2 text-sm font-semibold hover:opacity-90">
+              Надіслати запит
+            </button>
+          <% end %>
+        </div>
+
+        <!-- Contacts card -->
+        <div class="rounded-2xl border bg-slate-50 p-4">
+          <div class="text-sm font-black">Як з нами звʼязатись</div>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="rounded-xl bg-white border p-3">
+              <div class="text-xs text-slate-500">Телефон</div>
+              <div class="font-semibold">+380 (00) 000-00-00</div>
+            </div>
+            <div class="rounded-xl bg-white border p-3">
+              <div class="text-xs text-slate-500">Email</div>
+              <div class="font-semibold">support@marmeladka.local</div>
+            </div>
+            <div class="rounded-xl bg-white border p-3 sm:col-span-2">
+              <div class="text-xs text-slate-500">Соцмережі</div>
+              <div class="font-semibold">Instagram • Telegram</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FAQ -->
+    <div class="rounded-3xl border bg-white shadow-sm p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-black">FAQ</h2>
+          <div class="text-sm text-slate-600 mt-1">Відповіді на часті питання</div>
+        </div>
+        <div class="text-xs text-slate-500">оновлюємо щотижня</div>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Як швидко доставляєте?</summary>
+          <div class="mt-2 text-sm text-slate-600">Зазвичай того ж дня або наступного — залежить від адреси.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Які терміни придатності?</summary>
+          <div class="mt-2 text-sm text-slate-600">У середньому 7–30 днів залежно від продукту. Деталі — в описі товару.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Чи є “без цукру / без глютену”?</summary>
+          <div class="mt-2 text-sm text-slate-600">Так, частина позицій може бути “без цукру”. Напиши — підберемо.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Як зрозуміти, що товар в наявності?</summary>
+          <div class="mt-2 text-sm text-slate-600">Якщо кнопка “В кошик” активна — є. Якщо “Немає” — кнопка вимкнена.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Чи можна зібрати подарунковий набір?</summary>
+          <div class="mt-2 text-sm text-slate-600">Так! Напиши побажання в “Підтримку”, запропонуємо варіанти.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Як працює оплата?</summary>
+          <div class="mt-2 text-sm text-slate-600">У демо — “оплата при отриманні”. Пізніше можна підʼєднати LiqPay/WayForPay/Stripe.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Можна змінити адресу після оформлення?</summary>
+          <div class="mt-2 text-sm text-slate-600">Так, напиши нам номер замовлення — відредагуємо.</div>
+        </details>
+
+        <details class="rounded-2xl border p-4">
+          <summary class="font-semibold cursor-pointer">Для великих замовлень є знижка?</summary>
+          <div class="mt-2 text-sm text-slate-600">Так, для офісів/подій — зробимо. Надішли запит у “Співпраця”.</div>
+        </details>
+      </div>
+    </div>
+  </section>

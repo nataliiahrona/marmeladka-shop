@@ -1,0 +1,45 @@
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+  <div>
+    <div class="text-sm text-slate-500">Admin • Категорії</div>
+    <h1 class="text-2xl font-black mt-1">Категорії</h1>
+  </div>
+</div>
+
+<div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="rounded-3xl border bg-white shadow-sm p-6">
+    <div class="font-black">Додати категорію</div>
+    <div class="text-sm text-slate-600 mt-1">Назва + slug</div>
+
+    <div class="mt-4">
+      <%= form_with model: [:admin, @category], url: admin_categories_path, local: true, class: "space-y-3" do |f| %>
+        <%= f.text_field :name, placeholder: "Напр. Мармелад", class: "w-full rounded-2xl border px-4 py-3 text-sm" %>
+        <%= f.text_field :slug, placeholder: "marmelad", class: "w-full rounded-2xl border px-4 py-3 text-sm" %>
+        <button class="rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90 w-full">
+          Додати
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="rounded-3xl border bg-white shadow-sm overflow-hidden">
+    <div class="bg-slate-50 border-b px-5 py-4 font-black">Список</div>
+    <div class="divide-y">
+      <% @categories.each do |c| %>
+        <div class="px-5 py-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-black"><%= c.name %></div>
+            <div class="text-xs text-slate-500"><%= c.slug %></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <%= link_to "Редаг.", edit_admin_category_path(c),
+                        class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50" %>
+
+            <%= button_to "Видал.", admin_category_path(c), method: :delete,
+                          class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-rose-50 hover:border-rose-200",
+                          data: { turbo_confirm: "Видалити категорію?" } %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

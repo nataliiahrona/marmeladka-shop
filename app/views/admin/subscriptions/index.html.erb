@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+  <div>
+    <div class="text-sm text-slate-500">Admin • Підписка/заявки</div>
+    <h1 class="text-2xl font-black mt-1">Підписки</h1>
+    <div class="text-sm text-slate-600 mt-1">Знижки, нові набори, хіти тижня — демо-заявки з сайту.</div>
+  </div>
+</div>
+
+<div class="mt-6 rounded-3xl border bg-white shadow-sm p-5">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+    <%= form_with url: admin_subscriptions_path, method: :get, local: true, class: "lg:col-span-2" do %>
+      <div class="flex gap-2">
+        <input name="q" value="<%= @q %>" placeholder="Пошук: email/ім'я/телефон…"
+               class="flex-1 rounded-2xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-slate-900/10">
+        <button class="rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90">Шукати</button>
+      </div>
+    <% end %>
+
+    <div>
+      <div class="text-xs font-semibold text-slate-500 mb-1">Статус</div>
+      <div class="flex flex-wrap gap-2">
+        <% statuses = [["Усі",""],["Нові","new_lead"],["В роботі","contacted"],["Архів","archived"]] %>
+        <% statuses.each do |label, key| %>
+          <%= link_to label, admin_subscriptions_path(q: @q, status: key),
+                      class: "rounded-full border px-3 py-2 text-xs font-semibold hover:bg-slate-50 #{(@status.to_s==key.to_s) ? 'bg-slate-900 text-white border-slate-900' : 'bg-white'}" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 rounded-3xl border bg-white shadow-sm overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-50 border-b">
+      <tr class="text-left">
+        <th class="px-4 py-3 font-black">Контакт</th>
+        <th class="px-4 py-3 font-black">Повідомлення</th>
+        <th class="px-4 py-3 font-black">Статус</th>
+        <th class="px-4 py-3 font-black">Дата</th>
+        <th class="px-4 py-3 font-black text-right">Дії</th>
+      </tr>
+      </thead>
+
+      <tbody class="divide-y">
+      <% if @subscriptions.any? %>
+        <% @subscriptions.each do |s| %>
+          <tr class="hover:bg-slate-50/60">
+            <td class="px-4 py-4">
+              <div class="font-black"><%= s.email %></div>
+              <div class="text-xs text-slate-500"><%= [s.name.presence, s.phone.presence].compact.join(" • ") %></div>
+            </td>
+
+            <td class="px-4 py-4 text-slate-700">
+              <%= (s.message.presence || "—").truncate(80) %>
+            </td>
+
+            <td class="px-4 py-4">
+              <% badge = case s.status
+                         when "new_lead" then "bg-emerald-50 border-emerald-200 text-emerald-800"
+                         when "contacted" then "bg-amber-50 border-amber-200 text-amber-800"
+                         else "bg-slate-100 border-slate-200 text-slate-700"
+                         end %>
+              <span class="rounded-full border px-3 py-1 text-xs font-semibold <%= badge %>">
+                <%= s.status %>
+              </span>
+            </td>
+
+            <td class="px-4 py-4 text-slate-600">
+              <%= l(s.created_at, format: :short) rescue s.created_at.strftime("%Y-%m-%d %H:%M") %>
+            </td>
+
+            <td class="px-4 py-4 text-right">
+              <div class="inline-flex items-center gap-2">
+                <%= link_to "Відкрити", admin_subscription_path(s),
+                            class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50" %>
+                <%= button_to "Видал.", admin_subscription_path(s), method: :delete,
+                              class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-rose-50 hover:border-rose-200",
+                              data: { turbo_confirm: "Видалити заявку?" } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr><td colspan="5" class="px-4 py-10 text-center text-slate-500">Поки заявок немає.</td></tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

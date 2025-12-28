@@ -1,0 +1,51 @@
+<%= form_with model: [:admin, @product], local: true, class: "space-y-4" do |f| %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="text-sm font-semibold">Назва</label>
+      <%= f.text_field :name, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+    </div>
+    <div>
+      <label class="text-sm font-semibold">Slug</label>
+      <%= f.text_field :slug, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div>
+      <label class="text-sm font-semibold">Категорія</label>
+      <%= f.collection_select :category_id, Category.order(:name), :id, :name,
+                              {}, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+    </div>
+
+    <div>
+      <label class="text-sm font-semibold">Ціна (грн)</label>
+      <%= f.number_field :price_cents, step: 1, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+      <p class="text-xs text-slate-500 mt-1">Це в копійках. Напр: 12900 = 129.00 ₴</p>
+    </div>
+
+    <div>
+      <label class="text-sm font-semibold">Залишок</label>
+      <%= f.number_field :stock, step: 1, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+    </div>
+  </div>
+
+  <div>
+    <label class="text-sm font-semibold">Image URL</label>
+    <%= f.text_field :image_url, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+  </div>
+
+  <div>
+    <label class="text-sm font-semibold">Опис</label>
+    <%= f.text_area :description, rows: 5, class: "mt-1 w-full rounded-xl border px-4 py-2.5" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.check_box :featured, class: "rounded" %>
+    <span class="text-sm">Показувати на головній</span>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit class: "rounded-xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90" %>
+    <%= link_to "Назад", admin_products_path, class: "rounded-xl border px-5 py-3 text-sm font-semibold hover:bg-slate-50" %>
+  </div>
+<% end %>

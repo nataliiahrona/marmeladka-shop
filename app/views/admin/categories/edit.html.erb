@@ -1,0 +1,16 @@
+<div class="text-sm text-slate-500">Admin • Категорії</div>
+<h1 class="text-2xl font-black mt-1">Редагування категорії</h1>
+
+<div class="mt-6 rounded-3xl border bg-white shadow-sm p-6">
+  <%= form_with model: [:admin, @category], local: true, class: "space-y-3" do |f| %>
+    <%= f.text_field :name, class: "w-full rounded-2xl border px-4 py-3 text-sm" %>
+    <%= f.text_field :slug, class: "w-full rounded-2xl border px-4 py-3 text-sm" %>
+
+    <div class="flex gap-2">
+      <button class="rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90">
+        Зберегти
+      </button>
+      <%= link_to "Назад", admin_categories_path, class: "rounded-2xl border bg-white px-5 py-3 text-sm font-semibold hover:bg-slate-50" %>
+    </div>
+  <% end %>
+</div>

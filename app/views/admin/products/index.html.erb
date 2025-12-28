@@ -1,0 +1,112 @@
+<div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+  <div>
+    <div class="text-sm text-slate-500">Admin • Товари</div>
+    <h1 class="text-2xl font-black mt-1">Товари</h1>
+    <div class="text-sm text-slate-600 mt-1">Пошук, фільтр по категорії, швидкі дії.</div>
+  </div>
+
+  <%= link_to "➕ Додати товар", new_admin_product_path,
+              class: "inline-flex items-center justify-center rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90" %>
+</div>
+
+<div class="mt-6 rounded-3xl border bg-white shadow-sm p-5">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+    <%= form_with url: admin_products_path, method: :get, local: true, class: "lg:col-span-2" do %>
+      <div class="flex gap-2">
+        <input name="q" value="<%= @q %>" placeholder="Пошук по назві…"
+               class="flex-1 rounded-2xl border px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-slate-900/10">
+        <button class="rounded-2xl bg-slate-900 text-white px-5 py-3 text-sm font-semibold hover:opacity-90">Шукати</button>
+      </div>
+    <% end %>
+
+    <div>
+      <div class="text-xs font-semibold text-slate-500 mb-1">Категорія</div>
+      <div class="flex flex-wrap gap-2">
+        <%= link_to "Усі", admin_products_path(q: @q),
+                    class: "rounded-full border px-3 py-2 text-xs font-semibold hover:bg-slate-50 #{params[:category_id].blank? ? 'bg-slate-900 text-white border-slate-900' : 'bg-white'}" %>
+
+        <% @categories.each do |c| %>
+          <%= link_to c.name, admin_products_path(q: @q, category_id: c.id),
+                      class: "rounded-full border px-3 py-2 text-xs font-semibold hover:bg-slate-50 #{params[:category_id].to_s == c.id.to_s ? 'bg-slate-900 text-white border-slate-900' : 'bg-white'}" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 rounded-3xl border bg-white shadow-sm overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-50 border-b">
+      <tr class="text-left">
+        <th class="px-4 py-3 font-black">Товар</th>
+        <th class="px-4 py-3 font-black">Категорія</th>
+        <th class="px-4 py-3 font-black">Ціна</th>
+        <th class="px-4 py-3 font-black">Склад</th>
+        <th class="px-4 py-3 font-black">Статус</th>
+        <th class="px-4 py-3 font-black text-right">Дії</th>
+      </tr>
+      </thead>
+
+      <tbody class="divide-y">
+      <% if @products.any? %>
+        <% @products.each do |p| %>
+          <tr class="hover:bg-slate-50/60">
+            <td class="px-4 py-4">
+              <div class="flex items-center gap-3">
+                <% img = p.image_url.presence || "https://images.unsplash.com/photo-1607920592519-bab4d7db727f?auto=format&fit=crop&w=600&q=80" %>
+                <img src="<%= img %>" class="h-12 w-12 rounded-2xl object-cover border" alt="">
+                <div>
+                  <div class="font-black"><%= p.name %></div>
+                  <div class="text-xs text-slate-500 truncate max-w-[360px]"><%= p.slug %></div>
+                </div>
+              </div>
+            </td>
+
+            <td class="px-4 py-4 text-slate-700"><%= p.category&.name %></td>
+
+            <td class="px-4 py-4 font-semibold"><%= format_uah(p.price_cents) %></td>
+
+            <td class="px-4 py-4">
+              <% if p.stock.to_i > 0 %>
+                  <span class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold">
+                    ✅ <%= p.stock %>
+                  </span>
+              <% else %>
+                  <span class="rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-semibold">
+                    ❌ 0
+                  </span>
+              <% end %>
+            </td>
+
+            <td class="px-4 py-4">
+              <% if p.featured? %>
+                <span class="rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold">🔥 featured</span>
+              <% else %>
+                <span class="rounded-full bg-slate-100 border px-3 py-1 text-xs font-semibold">звичайний</span>
+              <% end %>
+            </td>
+
+            <td class="px-4 py-4 text-right">
+              <div class="inline-flex items-center gap-2">
+                <%= link_to "Редаг.", edit_admin_product_path(p),
+                            class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50" %>
+
+                <%= button_to "Видал.", admin_product_path(p), method: :delete,
+                              class: "rounded-xl border bg-white px-3 py-2 text-xs font-semibold hover:bg-rose-50 hover:border-rose-200",
+                              data: { turbo_confirm: "Точно видалити товар?" } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="6" class="px-4 py-10 text-center text-slate-500">
+            Немає товарів під цей фільтр.
+          </td>
+        </tr>
+      <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

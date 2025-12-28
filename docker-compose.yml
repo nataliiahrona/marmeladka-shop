@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: marmeladka_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: marmeladka_development
+      POSTGRES_USER: marmeladka
+      POSTGRES_PASSWORD: marmeladka_pass
+    ports:
+      - "5433:5432"   # <— ВАЖЛИВО: зовнішній 5433, бо 5432 зайнятий
+    volumes:
+      - pgdata_marmeladka:/var/lib/postgresql/data
+
+volumes:
+  pgdata_marmeladka:

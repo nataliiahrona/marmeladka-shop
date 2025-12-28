@@ -1,0 +1,33 @@
+<h1 class="text-2xl font-bold">Замовлення #<%= @order.id %></h1>
+
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <section class="lg:col-span-2 rounded-2xl bg-white border shadow-sm p-6">
+    <h2 class="font-semibold">Товари</h2>
+    <div class="mt-4 space-y-3">
+      <% @order.order_items.each do |it| %>
+        <div class="flex items-center justify-between border rounded-xl px-4 py-3">
+          <div>
+            <div class="font-semibold"><%= it.product.name %></div>
+            <div class="text-sm text-gray-600">Кількість: <%= it.qty %></div>
+          </div>
+          <div class="font-semibold"><%= (it.line_cents / 100.0).round(2) %> ₴</div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <aside class="rounded-2xl bg-white border shadow-sm p-6 h-fit">
+    <div class="text-sm text-gray-600">Статус</div>
+    <div class="mt-1 font-semibold"><%= @order.status %></div>
+
+    <div class="mt-4 text-sm text-gray-600">Клієнт</div>
+    <div class="font-semibold"><%= @order.customer_name %></div>
+    <div class="text-gray-700"><%= @order.phone %></div>
+
+    <div class="mt-4 text-sm text-gray-600">Адреса</div>
+    <div class="text-gray-700 whitespace-pre-line"><%= @order.address %></div>
+
+    <div class="mt-6 text-sm text-gray-600">Сума</div>
+    <div class="text-2xl font-bold"><%= @order.total_uah %> ₴</div>
+  </aside>
+</div>

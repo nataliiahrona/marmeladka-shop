@@ -1,0 +1,27 @@
+<h1 class="text-2xl font-bold">Оформлення</h1>
+
+<div class="mt-4 rounded-2xl bg-white border shadow-sm p-6 max-w-xl">
+  <%= form_with model: @order, local: true do |f| %>
+    <div class="space-y-4">
+      <div>
+        <%= f.label :customer_name, "Ім’я", class: "text-sm font-semibold" %>
+        <%= f.text_field :customer_name, class: "mt-1 w-full rounded-xl border px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= f.label :phone, "Телефон", class: "text-sm font-semibold" %>
+        <%= f.text_field :phone, class: "mt-1 w-full rounded-xl border px-4 py-2 text-sm" %>
+      </div>
+
+      <div>
+        <%= f.label :address, "Адреса доставки", class: "text-sm font-semibold" %>
+        <%= f.text_area :address, rows: 3, class: "mt-1 w-full rounded-xl border px-4 py-2 text-sm" %>
+      </div>
+    </div>
+
+    <div class="mt-6 flex gap-3">
+      <%= f.submit "Створити замовлення", class: "rounded-xl bg-gray-900 text-white px-5 py-3 text-sm font-semibold" %>
+      <%= link_to "Назад в кошик", cart_path, class: "rounded-xl border px-5 py-3 text-sm font-semibold" %>
+    </div>
+  <% end %>
+</div>
